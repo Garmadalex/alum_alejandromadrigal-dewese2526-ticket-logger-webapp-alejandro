@@ -3,7 +3,7 @@ services:
     image: mariadb:latest
     container_name: ticket-logger-db
     restart: unless-stopped
-    env_file: .env
+    env_file: .idea/.env
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${DB_DATABASE}
@@ -23,7 +23,7 @@ services:
     # Nombre explícito del contenedor. Para luego poder usarlo en los comandos.
     container_name: ticket-logger-app
     # Aquí definimos qué variables del .env queremos pasar al contenedor.
-    env_file: .env
+    env_file: .idea/.env
     environment:
       # URL JDBC completa hacia el servicio 'db' dentro de la red de Docker.
       DB_URL: ${DB_URL}
